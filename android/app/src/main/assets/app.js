@@ -10824,10 +10824,32 @@ function openUpdateModal() {
 
 
 
+function closeUpdateCheckerModal() {
+  try {
+    const overlay = document.getElementById('updateCheckerModalOverlay');
+    if (overlay) overlay.style.display = 'none';
+    const legacyOverlay = document.getElementById('updateModalOverlay');
+    if (legacyOverlay) legacyOverlay.style.display = 'none';
+  } catch (err) {
+    console.warn('closeUpdateCheckerModal error:', err);
+  }
+}
+window.closeUpdateCheckerModal = closeUpdateCheckerModal;
+window.closeUpdateModal = closeUpdateCheckerModal;
+
+function handleUpdateOverlayClick(event) {
+  try {
+    if (!event || event.target === document.getElementById('updateCheckerModalOverlay') || (event.target && event.target.classList && event.target.classList.contains('modal-overlay'))) {
+      closeUpdateCheckerModal();
+    }
+  } catch (err) {
+    console.warn('handleUpdateOverlayClick error:', err);
+  }
+}
+window.handleUpdateOverlayClick = handleUpdateOverlayClick;
+
 function closeUpdateModal() {
-
   closeUpdateCheckerModal();
-
 }
 
 
