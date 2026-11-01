@@ -157,7 +157,7 @@ jobs:
     - name: Determine Release Tag and Title
       id: get_tag
       run: |
-        TAG=$(node -e "const c = require('./remote-config.json'); console.log((c.activeRelease && c.activeRelease.version) || (c.latest && c.latest.version) || (c.latest_version ? 'v'+c.latest_version : 'v0.0.93'));")
+        TAG=$(node -e "const c = require('./remote-config.json'); const v = (c.activeRelease && c.activeRelease.version) || (c.latest && c.latest.version) || c.latest_version || '0.1.00'; console.log(v.startsWith('v') ? v : 'v' + v);")
         NAME=$(node -e "const c = require('./remote-config.json'); console.log((c.activeRelease && c.activeRelease.name) || (c.latest && c.latest.name) || ('Mind Focus Books ' + '$TAG'));")
         echo "tag=$TAG" >> $GITHUB_OUTPUT
         echo "name=$NAME" >> $GITHUB_OUTPUT

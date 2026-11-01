@@ -1,4 +1,4 @@
-const CACHE_NAME = 'books-tracker-v99';
+const CACHE_NAME = 'books-tracker-v100';
 
 const ASSETS = [
 
