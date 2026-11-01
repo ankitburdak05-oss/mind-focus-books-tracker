@@ -1,4 +1,4 @@
-const CACHE_NAME = 'books-tracker-v98';
+const CACHE_NAME = 'books-tracker-v99';
 
 const ASSETS = [
 
@@ -11,6 +11,8 @@ const ASSETS = [
   './explore.css',
 
   './explore.js',
+  './gmail-backup.css',
+  './gmail-backup.js',
 
   './book-pages-data.js',
 

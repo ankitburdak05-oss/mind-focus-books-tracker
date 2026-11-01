@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Mind Focus Books - Gmail Cloud Backup Module (v0.0.98)
+   Separate modular stylesheet - Clean & Independent
+   ========================================================================== */
+
+/* Mini Gmail button in header / profile bar */
+.btn-backup-gmail {
+  background: rgba(234, 67, 53, 0.18) !important;
+  color: #ea4335 !important;
+  border-color: rgba(234, 67, 53, 0.45) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.btn-backup-gmail:hover {
+  background: rgba(234, 67, 53, 0.3) !important;
+  border-color: #ea4335 !important;
+  transform: translateY(-1px);
+}
+
+.btn-backup-gmail svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* Gmail Cloud Backup Card in Profile / Vault */
+.mf-gmail-card {
+  background: linear-gradient(135deg, rgba(234, 67, 53, 0.08) 0%, rgba(251, 188, 4, 0.05) 100%);
+  border: 1px solid rgba(234, 67, 53, 0.25);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.mf-gmail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #ea4335, #fbbc04);
+}
+
+.mf-gmail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mf-gmail-title-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mf-gmail-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(234, 67, 53, 0.15);
+  border: 1px solid rgba(234, 67, 53, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ea4335;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.mf-gmail-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary, #ffffff);
+  letter-spacing: -0.2px;
+}
+
+.mf-gmail-sub {
+  font-size: 12px;
+  color: var(--text-secondary, #9ca3af);
+  margin-top: 2px;
+}
+
+.mf-gmail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-gmail-primary {
+  flex: 1;
+  min-width: 140px;
+  background: linear-gradient(135deg, #ea4335, #d93025);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(234, 67, 53, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-gmail-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(234, 67, 53, 0.45);
+}
+
+.btn-gmail-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-gmail-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Gmail Backup Modal */
+.mf-gmail-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: mfFadeIn 0.2s ease-out;
+}
+
+.mf-gmail-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #181926;
+  border: 1px solid rgba(234, 67, 53, 0.3);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(234, 67, 53, 0.15);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: mfScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mfFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mfScaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mf-modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mf-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.mf-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mf-modal-brand-badge {
+  background: #ea4335;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.mf-modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mf-modal-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+.mf-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mf-form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mf-form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.mf-form-input:focus {
+  border-color: #ea4335;
+  background: rgba(234, 67, 53, 0.08);
+  box-shadow: 0 0 0 3px rgba(234, 67, 53, 0.2);
+}
+
+.mf-preview-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mf-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mf-preview-item strong {
+  color: #fbbf24;
+}
+
+.mf-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mf-toggle-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.mf-toggle-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Switch */
+.mf-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.mf-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.mf-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #4b5563;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.mf-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.mf-switch input:checked + .mf-slider {
+  background-color: #ea4335;
+}
+
+.mf-switch input:checked + .mf-slider:before {
+  transform: translateX(20px);
+}
+
+/* Auto Backup Toast Notification */
+.mf-auto-backup-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: 24px;
+  max-width: 420px;
+  margin: 0 auto;
+  background: #1e1e2e;
+  border: 1px solid #ea4335;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(234, 67, 53, 0.2);
+  border-radius: 16px;
+  padding: 14px 16px;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #ffffff;
+  animation: mfSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mfSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mf-toast-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.mf-toast-sub {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.mf-toast-btn {
+  background: #ea4335;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mf-toast-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}

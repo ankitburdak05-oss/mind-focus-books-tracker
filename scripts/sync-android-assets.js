@@ -13,6 +13,8 @@ const filesToCopy = [
   'style.css',
   'explore.css',
   'explore.js',
+  'gmail-backup.css',
+  'gmail-backup.js',
   'app.js',
   'book-pages-data.js',
   'books-data.js',

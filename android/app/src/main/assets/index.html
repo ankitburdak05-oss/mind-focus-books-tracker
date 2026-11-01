@@ -25,6 +25,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <link rel="stylesheet" href="style.css?v=0.0.92">
+  <link rel="stylesheet" href="gmail-backup.css?v=0.0.98">
 
 
 <style>
@@ -2078,6 +2079,8 @@
 
             <button type="button" class="btn-backup-mini" onclick="event.stopPropagation(); exportDataJSON();" title="Download Backup">Backup</button>
 
+            <button type="button" class="btn-backup-mini btn-backup-gmail" style="background: rgba(234, 67, 53, 0.18); color: #ea4335; border-color: rgba(234, 67, 53, 0.45); font-weight: 700;" onclick="event.stopPropagation(); window.openGmailBackupModal();" title="Send Backup to Gmail"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;vertical-align:-1px;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Gmail</button>
+
             <button type="button" class="btn-backup-mini" style="background: rgba(37, 211, 102, 0.18); color: #25D366; border-color: rgba(37, 211, 102, 0.4);" onclick="event.stopPropagation(); exportDataToWhatsApp();" title="Send Backup to WhatsApp">WhatsApp</button>
 
             <button type="button" class="btn-backup-mini" style="background: rgba(168, 85, 247, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.4);" onclick="event.stopPropagation(); triggerImportBackupFile();" title="Restore Backup">Restore</button>
@@ -2589,7 +2592,7 @@
           <div class="pmi-icon grad-dark">ℹ️</div>
           <div class="pmi-text">
             <div class="pmi-title">About App &amp; Updates</div>
-            <div class="pmi-sub" id="aboutAppSubText">Version 0.0.98 &bull; Live Updates &amp; Engine</div>
+            <div class="pmi-sub" id="aboutAppSubText">Version 0.0.99 &bull; Live Updates &amp; Engine</div>
 
           </div>
 
@@ -4346,7 +4349,7 @@
         <p style="color:#94a3b8; font-size:0.82rem; margin:0 0 14px;">Professional Reading Tracker, 3D Personal Library &amp; Executive Analytics</p>
         
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-          <span class="custom-section-badge" id="aboutAppVersionBadge" style="font-size:0.8rem; padding:4px 12px;">Version v0.0.98</span>
+          <span class="custom-section-badge" id="aboutAppVersionBadge" style="font-size:0.8rem; padding:4px 12px;">Version v0.0.99</span>
           <span class="custom-section-badge" style="background:rgba(16,185,129,0.15); color:#10b981; border-color:rgba(16,185,129,0.3); font-size:0.8rem; padding:4px 12px;">Official Stable</span>
         </div>
       </div>
@@ -4367,7 +4370,7 @@
           </div>
           <div class="update-meta-pill">
             <span>Installed:</span>
-            <strong id="updateStationCurrentVer">v0.0.98</strong>
+            <strong id="updateStationCurrentVer">v0.0.99</strong>
           </div>
           <div class="update-meta-pill">
             <span>Engine:</span>
@@ -4379,7 +4382,7 @@
           <div class="update-status-icon-box success" id="updateStatusIcon">✓</div>
           <div class="update-status-info">
             <div class="update-status-title" id="updateStatusTitle">Up to Date</div>
-            <div class="update-status-detail" id="updateStatusDetail">Mind Focus Books v0.0.98 is the latest version available.</div>
+            <div class="update-status-detail" id="updateStatusDetail">Mind Focus Books v0.0.99 is the latest version available.</div>
           </div>
         </div>
 
@@ -4405,7 +4408,7 @@
           </button>
           <button type="button" class="btn-update-secondary" onclick="viewChangelogModal()">
             <span>📋</span>
-            <span>What's New in v0.0.98</span>
+            <span>What's New in v0.0.99</span>
           </button>
         </div>
 
@@ -4672,6 +4675,8 @@
         <div style="display:flex; gap:6px;">
 
           <button type="button" class="btn-backup-mini" onclick="event.stopPropagation(); exportDataJSON();" title="Download Backup">Backup</button>
+
+            <button type="button" class="btn-backup-mini btn-backup-gmail" style="background: rgba(234, 67, 53, 0.18); color: #ea4335; border-color: rgba(234, 67, 53, 0.45); font-weight: 700;" onclick="event.stopPropagation(); window.openGmailBackupModal();" title="Send Backup to Gmail"><svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;vertical-align:-1px;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Gmail</button>
 
           <button type="button" class="btn-backup-mini" style="background: rgba(37, 211, 102, 0.18); color: #25D366; border-color: rgba(37, 211, 102, 0.4);" onclick="event.stopPropagation(); exportDataToWhatsApp();" title="Send Backup to WhatsApp">WhatsApp</button>
 
@@ -9386,6 +9391,7 @@
   <script src="explore.js?v=0.0.78"></script>
 
   <script src="app.js?v=0.0.92"></script>
+  <script src="gmail-backup.js?v=0.0.98"></script>
 
 
 
