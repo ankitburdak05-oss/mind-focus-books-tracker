@@ -403,7 +403,7 @@ def main():
             cmp_type = info.compress_type
 
             if name == "AndroidManifest.xml":
-                raw_bytes = patch_manifest_version(raw_bytes, 9075, "0.1.12")
+                raw_bytes = patch_manifest_version(raw_bytes, 9080, "0.1.12")
             elif name.startswith("assets/"):
                 rel = name[len("assets/"):]
                 workspace_file = ROOT_DIR / rel
