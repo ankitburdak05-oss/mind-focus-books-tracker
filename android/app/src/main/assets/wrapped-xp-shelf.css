@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Mind Focus Books - Real XP Rank Arena, Reading Wrapped Story & Top Bookshelf
+   Modular stylesheet (v0.1.05) - Responsive, zero overflow
+   ========================================================================== */
+
+/* 3-Card Creator Showcase Strip on Home */
+.mf-showcase-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mf-showcase-tile {
+  background: linear-gradient(155deg, rgba(24, 28, 46, 0.92), rgba(15, 19, 34, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  padding: 11px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--text-primary, #f8fafc);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.mf-showcase-tile:active {
+  transform: scale(0.96);
+}
+
+.mf-showcase-tile:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+[data-theme="light"] .mf-showcase-tile,
+body.theme-light .mf-showcase-tile {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.mf-showcase-emoji {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.mf-showcase-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.mf-showcase-tag {
+  font-size: 10px;
+  color: var(--text-secondary, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* XP Level & Rank Card on Home */
+.mf-xp-rank-card {
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 23, 42, 0.94) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(88, 28, 135, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+[data-theme="light"] .mf-xp-rank-card,
+body.theme-light .mf-xp-rank-card {
+  background: linear-gradient(135deg, #f5f3ff, #ffffff);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #1e1b4b;
+}
+
+.mf-xp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mf-xp-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.mf-xp-lvl-hex {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #a855f7, #f59e0b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+}
+
+.mf-xp-lvl-hex small {
+  font-size: 8px;
+  letter-spacing: 0.6px;
+  opacity: 0.9;
+}
+
+.mf-xp-lvl-hex span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mf-xp-rank-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary, #ffffff);
+}
+
+[data-theme="light"] .mf-xp-rank-title,
+body.theme-light .mf-xp-rank-title {
+  color: #1e1b4b;
+}
+
+.mf-xp-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary, #cbd5e1);
+  margin-top: 2px;
+}
+
+.mf-xp-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mf-xp-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+[data-theme="light"] .mf-xp-bar-track,
+body.theme-light .mf-xp-bar-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.mf-xp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a855f7, #f59e0b);
+  transition: width 0.4s ease;
+}
+
+/* XP Ladder Modal */
+.mf-xp-ladder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  gap: 10px;
+}
+
+.mf-xp-ladder-row.unlocked {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.mf-xp-ladder-row.current {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+/* ==========================================================================
+   #7 MY READING WRAPPED STORY (Fullscreen Animated Slides)
+   ========================================================================== */
+.mf-wrapped-overlay {
+  position: fixed;
+  inset: 0;
+  background: #060913;
+  z-index: 999999;
+  display: none;
+  flex-direction: column;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mf-wrapped-progress-bars {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 25;
+}
+
+.mf-wrapped-seg {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.mf-wrapped-seg-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.mf-wrapped-seg.done .mf-wrapped-seg-fill {
+  width: 100%;
+}
+
+.mf-wrapped-seg.active .mf-wrapped-seg-fill {
+  animation: mfWrapSlideFill 5.5s linear forwards;
+}
+
+.mf-wrapped-seg.paused .mf-wrapped-seg-fill {
+  animation-play-state: paused !important;
+}
+
+@keyframes mfWrapSlideFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.mf-wrapped-header {
+  position: absolute;
+  top: 24px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 25;
+}
+
+.mf-wrapped-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 74px 24px 96px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  position: relative;
+  animation: mfWrappedPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mfWrappedPop {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.mf-wrapped-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 10px;
+}
+
+.mf-wrapped-big {
+  font-size: clamp(38px, 12vw, 62px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 8px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #fde68a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mf-wrapped-desc {
+  font-size: 15px;
+  color: #e2e8f0;
+  max-width: 340px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.mf-wrapped-summary-box {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mf-wrapped-stat-cell {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px 8px;
+}
+
+.mf-wrapped-stat-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fbbf24;
+}
+
+.mf-wrapped-stat-lbl {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.mf-wrapped-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 16px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   #10 MY TOP BOOKSHELF VISUAL COLLAGE MAKER (3D Shelf Showcase)
+   ========================================================================== */
+.mf-shelf-preview-stage {
+  border-radius: 16px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mf-shelf-preview-stage.wood {
+  background: linear-gradient(180deg, #2b1810 0%, #1c0f0a 100%);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.mf-shelf-preview-stage.obsidian {
+  background: linear-gradient(160deg, #090d16 0%, #1e1b4b 100%);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.mf-shelf-preview-stage.netflix {
+  background: linear-gradient(160deg, #140507 0%, #3b0712 55%, #070709 100%);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.mf-shelf-preview-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #fde68a;
+  letter-spacing: 0.4px;
+}
+
+.mf-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 8px;
+  align-items: end;
+}
+
+.mf-shelf-book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.mf-shelf-book-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), -2px 0 6px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #1e293b;
+}
+
+.mf-shelf-plank {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 4px;
+  margin-top: -4px;
+  margin-bottom: 6px;
+}
+
+.mf-shelf-preview-stage.wood .mf-shelf-plank {
+  background: linear-gradient(180deg, #92400e 0%, #451a03 100%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65);
+}
+
+.mf-shelf-preview-stage.obsidian .mf-shelf-plank {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.6) 0%, rgba(120, 53, 15, 0.35) 100%);
+}
+
+.mf-shelf-preview-stage.netflix .mf-shelf-plank {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.mf-shelf-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.mf-shelf-book-chip {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.mf-shelf-book-chip.selected {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fde68a;
+  font-weight: 700;
+}

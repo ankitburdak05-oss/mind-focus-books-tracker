@@ -1,6 +1,6 @@
 {
   "name": "mind-focus-books",
-  "version": "0.1.00",
+  "version": "0.1.12",
   "description": "Mind Focus Books - Reading Tracker & Library Desktop Edition",
   "main": "electron-main.js",
   "author": "Ankit Burdak <ankitburdak@users.noreply.github.com>",
@@ -23,6 +23,7 @@
     },
     "win": {
       "icon": "icon.ico",
+      "signAndEditExecutable": false,
       "target": [
         "nsis",
         "portable"

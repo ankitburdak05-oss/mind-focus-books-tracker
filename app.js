@@ -8,7 +8,7 @@
 
 const APP_VERSION = '0.0.78';
 
-const CURRENT_APP_VERSION = 'v0.1.00';
+const CURRENT_APP_VERSION = 'v0.1.05';
 
 const STORAGE_KEY = 'mind_focus_books_v1';
 
@@ -4555,7 +4555,6 @@ window.currentProgressPeriod = 'month';
 
 function setProgressPillFilter(period) {
   window.currentProgressPeriod = period || 'month';
-  if (typeof playTactileClick === 'function') playTactileClick();
 
   // 1. Update pill button active states
   const pillMonth = document.getElementById('progPillMonth');
@@ -12838,8 +12837,8 @@ function renderCustomizationView() {
   if (blurSlider) blurSlider.value = curBlur;
   if (blurVal) blurVal.innerText = curBlur + 'px';
 
-  // 4. Sound Switch
-  const curSound = localStorage.getItem('mf_sound_effects') !== 'false';
+  // 4. Sound Switch (disabled by default so opening/tapping stays silent unless enabled)
+  const curSound = localStorage.getItem('mf_sound_effects') === 'true';
   const soundSwitch = document.getElementById('customSoundEffectsSwitch');
   if (soundSwitch) soundSwitch.checked = curSound;
 }
@@ -12947,7 +12946,7 @@ function toggleAutoUpdateCheck(enabled) {
 }
 
 function playTactileClick() {
-  if (localStorage.getItem('mf_sound_effects') === 'false') return;
+  if (localStorage.getItem('mf_sound_effects') !== 'true') return;
   try {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
@@ -12981,8 +12980,10 @@ function resetCustomizations() {
   setCustomAccentColor('#f59e0b', null);
   setAppWallpaper('none', null);
   setCustomGlassBlur('12');
-  localStorage.setItem('mf_sound_effects', 'true');
+  localStorage.setItem('mf_sound_effects', 'false');
   localStorage.setItem('mf_auto_check_updates', 'true');
+  const soundSwitch = document.getElementById('customSoundEffectsSwitch');
+  if (soundSwitch) soundSwitch.checked = false;
 
   const wallCards = document.querySelectorAll('.wallpaper-card');
   wallCards.forEach(wc => {
@@ -13278,7 +13279,6 @@ window._generatedSyncCode = '';
 window._incomingSyncPackage = null;
 
 function renderSyncDevicesView() {
-  playTactileClick();
   const isWindows = isRunningOnWindowsLaptop();
   const iconEl = document.getElementById('syncDeviceTypeIcon');
   const nameEl = document.getElementById('syncDeviceTypeName');

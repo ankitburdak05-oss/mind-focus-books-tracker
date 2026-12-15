@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Mind Focus Books - Instagram Reels Style "Book Wisdom & Shayari" Feed
+   Modular stylesheet (v0.1.05)
+   ========================================================================== */
+
+.mf-reels-overlay {
+  position: fixed;
+  inset: 0;
+  background: #05070e;
+  z-index: 999998;
+  display: none;
+  flex-direction: column;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.mf-reels-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 14px 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(5, 7, 14, 0.92) 0%, rgba(5, 7, 14, 0) 100%);
+  pointer-events: none;
+}
+
+.mf-reels-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+.mf-reels-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.mf-reels-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mf-reels-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mf-reels-create-pill {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #090d16;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mf-reels-cat-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.mf-reels-cat-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.mf-reels-cat-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.6);
+  color: #e2e8f0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mf-reels-cat-pill.active {
+  background: #f59e0b;
+  color: #090d16;
+  border-color: #f59e0b;
+}
+
+/* Vertical Scroll-Snap Container */
+.mf-reels-scroller {
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mf-reels-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.mf-reel-slide {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 86px 68px 80px 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mf-reel-glow-orb {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.35;
+  pointer-events: none;
+  top: 22%;
+  left: 12%;
+}
+
+.mf-reel-card-body {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mf-reel-tag-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fbbf24;
+}
+
+.mf-reel-quote {
+  font-size: clamp(20px, 5.2vw, 27px);
+  font-weight: 800;
+  line-height: 1.42;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  white-space: pre-line;
+}
+
+.mf-reel-sublesson {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 0 12px 12px 0;
+}
+
+.mf-reel-book-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mf-reel-book-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mf-reel-book-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+
+.mf-reel-book-author {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Right Action Rail (Instagram Reels Style) */
+.mf-reel-action-rail {
+  position: absolute;
+  right: 11px;
+  bottom: 66px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.mf-reel-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mf-reel-rail-circle {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mf-reel-rail-btn:active .mf-reel-rail-circle {
+  transform: scale(0.88);
+}
+
+.mf-reel-rail-circle.liked {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+}
+
+.mf-reel-rail-circle.in-lib {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10b981;
+}
+
+.mf-reel-rail-circle.speaking {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.mf-reel-user-badge {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+}
+
+.mf-reel-rail-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Double-tap Burst Heart Animation */
+.mf-reel-heart-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 86px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+}
+
+.mf-reel-heart-burst.pop {
+  animation: mfHeartBurst 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mfHeartBurst {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  35% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+  100% { transform: translate(-50%, -65%) scale(1); opacity: 0; }
+}
+
+.mf-reel-swipe-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.3px;
+}
+
+/* Explore Launcher Banner */
+.mf-explore-reels-banner {
+  background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #0f172a 100%);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin: 10px 0 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(88, 28, 135, 0.3);
+}

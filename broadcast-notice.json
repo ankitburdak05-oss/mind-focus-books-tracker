@@ -1,8 +1,8 @@
 {
-  "id": "v0.1.00-release",
-  "title": "🚀 Mind Focus Books v0.1.00 Live!",
-  "message": "Phone screen layout fixed (zero overflow) & Gmail Auto-Backup live! Laptop par Windows .exe aur Phone par Android .apk separate downloads.",
+  "id": "v0.1.05-silent-ui",
+  "title": "🔇 Silent & Smooth UI Update (v0.1.05)",
+  "message": "App open hone par aur Progress tab par click karne par aane wala unnecessary 'tak' click sound ab band kar diya gaya hai!",
   "type": "feature",
-  "version": "v0.1.00",
-  "date": "2026-11-01"
+  "version": "v0.1.05",
+  "date": "2026-12-03"
 }

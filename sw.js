@@ -1,4 +1,4 @@
-const CACHE_NAME = 'books-tracker-v100';
+const CACHE_NAME = 'books-tracker-v112';
 
 const ASSETS = [
 
@@ -13,6 +13,24 @@ const ASSETS = [
   './explore.js',
   './gmail-backup.css',
   './gmail-backup.js',
+  './daily-goal.css',
+  './daily-goal.js',
+  './focus-guard.css',
+  './focus-guard.js',
+  './smart-hub.css',
+  './smart-hub.js',
+  './wisdom-reels.css',
+  './wisdom-reels.js',
+  './reels-studio.css',
+  './reels-studio.js',
+  './neural-2080.css',
+  './neural-2080-core.js',
+  './mind-galaxy-3d.js',
+  './neural-2080-lab.js',
+  './neural-3000-a.js',
+  './neural-3000-b.js',
+  './wrapped-xp-shelf.css',
+  './wrapped-xp-shelf.js',
 
   './book-pages-data.js',
 
