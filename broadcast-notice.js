@@ -1,9 +1,8 @@
-// Broadcast Notice Fallback
-window.MIND_FOCUS_BROADCAST_NOTICE = {
-  "id": "v0.1.05-silent-ui",
-  "title": "🔇 Silent & Smooth UI Update (v0.1.05)",
-  "message": "App open hone par aur Progress tab par click karne par aane wala unnecessary 'tak' click sound ab band kar diya gaya hai!",
+window.MIND_FOCUS_BROADCAST = {
+  "id": "v0.1.12-galaxy-spaceship",
+  "title": "🚀 3D Galaxy Spaceship & Reels Studio (v0.1.12)",
+  "message": "Progress me Realistic 3D Solar Galaxy (Sun, Earth, Moon, Jupiter, Saturn) + Spaceship Joystick Flight Mode aur Profile me Saved/Create Reels aa gaya hai!",
   "type": "feature",
-  "version": "v0.1.05",
-  "date": "2026-12-03"
+  "version": "v0.1.12",
+  "date": "2026-12-15"
 };

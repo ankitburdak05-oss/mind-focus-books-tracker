@@ -8,7 +8,7 @@
 
 const APP_VERSION = '0.0.78';
 
-const CURRENT_APP_VERSION = 'v0.1.05';
+const CURRENT_APP_VERSION = 'v0.1.12';
 
 const STORAGE_KEY = 'mind_focus_books_v1';
 
